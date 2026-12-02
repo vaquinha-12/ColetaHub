@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Minhas solicitações | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+
+<section class="page-header">
+    <h1>Minhas solicitações</h1>
+    <p>Acompanhe suas solicitações de troca.</p>
+</section>
+
+<section class="card">
+
+    <h2>Solicitações recebidas</h2>
+
+    {% if recebidas %}
+
+        {% for troca in recebidas %}
+
+            <div class="sticker-item">
+
+                <div>
+                    <strong>{{ troca.solicitante }}</strong>
+                    <p>{{ troca.album }} - Figurinha {{ troca.codigo }}</p>
+                </div>
+
+                <div>
+                    <span class="status-troca">
+                        {{ troca.status }}
+                    </span>
+
+                    {% if troca.status == 'ACEITA' %}
+                        <form method="POST"
+                            action="{{ url_for('confirmar_troca', troca_id=troca.id) }}">
+
+                            <button type="submit">
+                                Confirmar realização da troca
+                            </button>
+
+                        </form>
+                    {% endif %}
+
+                    {% if troca.status == 'PENDENTE' %}
+
+                        <div class="acoes-troca">
+
+                            <form method="POST"
+                                action="{{ url_for('responder_troca', troca_id=troca.id, acao='aceitar') }}">
+
+                                <button type="submit">
+                                    Aceitar
+                                </button>
+
+                            </form>
+
+                            <form method="POST"
+                                action="{{ url_for('responder_troca', troca_id=troca.id, acao='recusar') }}">
+
+                                <button type="submit" class="botao-secundario">
+                                    Recusar
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Você ainda não recebeu solicitações.</p>
+
+    {% endif %}
+
+</section>
+
+
+<section class="card">
+
+    <h2>Solicitações enviadas</h2>
+
+    {% if enviadas %}
+
+        {% for troca in enviadas %}
+
+            <div class="sticker-item">
+
+                <div>
+                    <strong>{{ troca.destinatario }}</strong>
+                    <p>{{ troca.album }} - Figurinha {{ troca.codigo }}</p>
+                </div>
+
+                <div>
+                    <span class="status-troca">
+                        {{ troca.status }}
+                    </span>
+
+                    {% if troca.status == 'ACEITA' %}
+                        <form method="POST"
+                            action="{{ url_for('confirmar_troca', troca_id=troca.id) }}">
+
+                            <button type="submit">
+                                Confirmar realização da troca
+                            </button>
+
+                        </form>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Você ainda não enviou solicitações.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

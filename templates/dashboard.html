@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Início | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+<section class="boas-vindas">
+    <span class="etiqueta">PAINEL DO COLECIONADOR</span>
+    <h1>Olá, {{ nome }}!</h1>
+    <p>Bem-vindo ao Coleta Hub. Sua jornada de coleção começa aqui.</p>
+</section>
+
+<section class="cartoes-resumo">
+    <article class="cartao-resumo">
+        <span class="icone-resumo">▣</span>
+        <h3>Minhas figurinhas</h3>
+        <p>Organize os itens da sua coleção.</p>
+        <span class="estado">Em desenvolvimento</span>
+    </article>
+
+    <article class="cartao-resumo">
+        <span class="icone-resumo">⇄</span>
+        <h3>Trocas sugeridas</h3>
+        <p>Encontre colecionadores compatíveis.</p>
+        <span class="estado">Em desenvolvimento</span>
+    </article>
+
+    <article class="cartao-resumo">
+        <span class="icone-resumo">▤</span>
+        <h3>Meu álbum</h3>
+        <p>Acompanhe suas figurinhas e seu progresso.</p>
+        <span class="estado">Em desenvolvimento</span>
+    </article>
+</section>
+
+<div class="aviso-dashboard">
+    <h2>Conta criada com sucesso!</h2>
+    <p>
+        O cadastro e o login já estão conectados ao banco de dados.
+        Nas próximas etapas, vamos implementar o gerenciamento das figurinhas.
+    </p>
+</div>
+{% endblock %}

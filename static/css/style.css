@@ -1,0 +1,643 @@
+
+:root {
+    --azul: #142b4a;
+    --azul-claro: #203f65;
+    --amarelo: #f2c14e;
+    --fundo: #f4f6f9;
+    --branco: #ffffff;
+    --texto: #263548;
+    --cinza: #748094;
+    --borda: #e1e6ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topo {
+    height: 76px;
+    background: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.marca strong {
+    color: var(--amarelo);
+}
+
+.marca-icone {
+    width: 37px;
+    height: 37px;
+    border-radius: 10px;
+    background: var(--amarelo);
+    color: var(--azul);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.topo nav {
+    display: flex;
+    gap: 24px;
+}
+
+.topo nav a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.topo nav a:hover {
+    color: var(--amarelo);
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 25px;
+    flex: 1;
+}
+
+.area-autenticacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    max-width: 1050px;
+    margin: 20px auto;
+}
+
+.painel-apresentacao {
+    background: var(--azul);
+    color: var(--branco);
+    padding: 50px 40px;
+    border-radius: 18px;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.etiqueta {
+    color: #b28a25;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.painel-apresentacao .etiqueta {
+    color: var(--amarelo);
+}
+
+.painel-apresentacao h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.painel-apresentacao > p {
+    color: #d3dce8;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.destaque {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.destaque > span {
+    background: var(--amarelo);
+    color: var(--azul);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.destaque strong {
+    font-size: 14px;
+}
+
+.destaque p {
+    color: #c6d1df;
+    font-size: 13px;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.cartao-formulario {
+    background: var(--branco);
+    padding: 38px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(20, 43, 74, 0.06);
+}
+
+.cabecalho-formulario {
+    margin-bottom: 28px;
+}
+
+.cabecalho-formulario h2 {
+    color: var(--azul);
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.cabecalho-formulario p {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form label {
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+form input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    background: #fcfdff;
+}
+
+form input:focus {
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(32, 63, 101, 0.1);
+}
+
+.botao-principal {
+    background: var(--azul);
+    color: var(--branco);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.2s;
+}
+
+.botao-principal:hover {
+    background: var(--azul-claro);
+}
+
+.texto-alternativo {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cinza);
+    margin-top: 24px;
+}
+
+.texto-alternativo a {
+    color: var(--azul-claro);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.mensagem {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.mensagem.erro {
+    background: #fff0f0;
+    color: #a52c2c;
+    border: 1px solid #f3cccc;
+}
+
+.mensagem.sucesso {
+    background: #edf8f0;
+    color: #236b3c;
+    border: 1px solid #cce9d3;
+}
+
+.rodape {
+    background: var(--azul);
+    color: #d3dce8;
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+}
+
+.selo-colecao {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 35px;
+    padding: 18px;
+    border: 1px solid #425671;
+    border-radius: 10px;
+}
+
+.selo-simbolo {
+    color: var(--amarelo);
+    font-size: 30px;
+}
+
+.selo-colecao p {
+    color: #c6d1df;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.boas-vindas {
+    margin-bottom: 35px;
+}
+
+.boas-vindas h1 {
+    color: var(--azul);
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.boas-vindas p {
+    color: var(--cinza);
+}
+
+.cartoes-resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cartao-resumo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.icone-resumo {
+    color: #a77d17;
+    font-size: 28px;
+}
+
+.cartao-resumo h3 {
+    color: var(--azul);
+    margin: 15px 0 8px;
+}
+
+.cartao-resumo p {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.estado {
+    display: inline-block;
+    margin-top: 18px;
+    background: #fff5d9;
+    color: #806015;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.aviso-dashboard {
+    background: var(--branco);
+    border-left: 4px solid var(--amarelo);
+    padding: 24px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+.aviso-dashboard h2 {
+    color: var(--azul);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.aviso-dashboard p {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .area-autenticacao {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .painel-apresentacao {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .painel-apresentacao h1 {
+        font-size: 29px;
+    }
+
+    .cartoes-resumo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .topo {
+        padding: 0 18px;
+    }
+
+    .conteudo {
+        padding: 25px 15px;
+    }
+
+    .cartao-formulario {
+        padding: 25px 20px;
+    }
+
+    .topo nav {
+        gap: 13px;
+    }
+}
+
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: #35465c;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #777;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #e8eaf0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card h2 {
+    color: #35465c;
+    margin-bottom: 20px;
+}
+
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card label {
+    color: #555;
+    font-weight: 600;
+}
+
+.card input,
+.card select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    color: #444;
+}
+
+.card button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #f2c14e;
+    color: #35465c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #e8b638;
+}
+
+.sticker-item {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+}
+
+
+.mensagem-vazia {
+    text-align: center;
+    padding: 35px 20px;
+    color: #687386;
+}
+
+.mensagem-vazia h2 {
+    color: #35465c;
+    margin-bottom: 12px;
+}
+
+.mensagem-vazia p {
+    margin-bottom: 8px;
+}
+
+.sticker-item p {
+    color: #777;
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.sticker-item small {
+    color: #999;
+}
+
+
+.status-troca {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #fff4d6;
+    color: #8a6818;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.acoes-troca {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.botao-secundario {
+    background: #e9edf2 !important;
+    color: #536174 !important;
+}
+
+.acoes-troca form button {
+    padding: 9px 14px;
+}
+
+
+/* CHAT - COLETA HUB */
+
+.chat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chat-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e9ef;
+}
+
+.chat-topo p {
+    margin: 5px 0 0;
+    color: #718096;
+}
+
+.chat-mensagens {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 250px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f4f6f9;
+    border-radius: 12px;
+}
+
+.mensagem {
+    display: flex;
+    width: 100%;
+}
+
+.mensagem-minha {
+    justify-content: flex-end;
+}
+
+.mensagem-outro {
+    justify-content: flex-start;
+}
+
+.mensagem-conteudo {
+    max-width: 75%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem-minha .mensagem-conteudo {
+    background: #fff0bd;
+    color: #24364b;
+}
+
+.mensagem-outro .mensagem-conteudo {
+    background: #ffffff;
+    color: #24364b;
+    border: 1px solid #e5e9ef;
+}
+
+.mensagem-conteudo p {
+    margin: 8px 0;
+    white-space: pre-wrap;
+}
+
+.mensagem-conteudo small {
+    display: block;
+    text-align: right;
+    color: #718096;
+    font-size: 11px;
+}
+
+.chat-vazio {
+    text-align: center;
+    margin: auto;
+    color: #718096;
+}
+
+.chat-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-formulario textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 70px;
+    padding: 12px;
+    border: 1px solid #dce2ea;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.chat-formulario textarea:focus {
+    outline: none;
+    border-color: #f2c14e;
+}
+
+@media (max-width: 600px) {
+    .chat-topo {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .chat-mensagens {
+        padding: 10px;
+        max-height: 55vh;
+    }
+
+    .mensagem-conteudo {
+        max-width: 90%;
+    }
+
+    .chat-formulario button {
+        width: 100%;
+    }
+}

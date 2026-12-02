@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Conversa | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+
+<section class="page-header">
+    <h1>Conversa com {{ conversa.participante }}</h1>
+    <p>
+        {{ conversa.album }} -
+        Figurinha {{ conversa.codigo }}
+    </p>
+</section>
+
+<section class="card chat-card">
+
+    <div class="chat-topo">
+        <div>
+            <strong>{{ conversa.participante }}</strong>
+            <p>Conversa sobre uma troca</p>
+        </div>
+
+        <a href="{{ url_for('chat') }}" class="botao-secundario">
+            Voltar
+        </a>
+    </div>
+
+    <div class="chat-mensagens">
+
+        {% if mensagens %}
+
+            {% for mensagem in mensagens %}
+
+                <div class="mensagem
+                    {% if mensagem.remetente_id == usuario_id %}
+                        mensagem-minha
+                    {% else %}
+                        mensagem-outro
+                    {% endif %}
+                ">
+
+                    <div class="mensagem-conteudo">
+                        <strong>
+                            {% if mensagem.remetente_id == usuario_id %}
+                                Você
+                            {% else %}
+                                {{ mensagem.remetente }}
+                            {% endif %}
+                        </strong>
+
+                        <p>{{ mensagem.conteudo }}</p>
+
+                        <small>
+                            {{ mensagem.criado_em.strftime('%d/%m/%Y %H:%M') }}
+                        </small>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="chat-vazio">
+                <p>Ainda não há mensagens nesta conversa.</p>
+                <p>Envie a primeira mensagem!</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <form method="POST" class="chat-formulario">
+
+        <textarea
+            name="conteudo"
+            placeholder="Digite sua mensagem..."
+            maxlength="2000"
+            rows="2"
+            required
+        ></textarea>
+
+        <button type="submit" class="botao">
+            Enviar mensagem
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
+    

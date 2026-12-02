@@ -1,0 +1,96 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Criar conta | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+<section class="area-autenticacao">
+    <div class="painel-apresentacao">
+        <span class="etiqueta">BEM-VINDO AO COLETA HUB</span>
+        <h1>Sua coleção mais perto de ficar completa.</h1>
+        <p>
+            Encontre outros colecionadores, organize suas figurinhas
+            e descubra oportunidades de troca.
+        </p>
+
+        <div class="destaque">
+            <span>01</span>
+            <div>
+                <strong>Organize sua coleção</strong>
+                <p>Registre o que você tem e o que está faltando.</p>
+            </div>
+        </div>
+
+        <div class="destaque">
+            <span>02</span>
+            <div>
+                <strong>Encontre combinações</strong>
+                <p>Descubra possíveis trocas com outros colecionadores.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cartao-formulario">
+        <div class="cabecalho-formulario">
+            <span class="etiqueta">COMECE AGORA</span>
+            <h2>Criar sua conta</h2>
+            <p>Preencha os dados para participar.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('cadastro') }}">
+            <label for="nome">Nome completo</label>
+            <input
+                type="text"
+                id="nome"
+                name="nome"
+                maxlength="100"
+                autocomplete="name"
+                required
+                placeholder="Digite seu nome"
+            >
+
+            <label for="email">E-mail</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="150"
+                autocomplete="email"
+                required
+                placeholder="seuemail@exemplo.com"
+            >
+
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                minlength="8"
+                autocomplete="new-password"
+                required
+                placeholder="Mínimo de 8 caracteres"
+            >
+
+            <label for="confirmar_senha">Confirmar senha</label>
+            <input
+                type="password"
+                id="confirmar_senha"
+                name="confirmar_senha"
+                minlength="8"
+                autocomplete="new-password"
+                required
+                placeholder="Digite a senha novamente"
+            >
+
+            <button type="submit" class="botao-principal">
+                Criar minha conta
+            </button>
+        </form>
+
+        <p class="texto-alternativo">
+            Já possui uma conta?
+            <a href="{{ url_for('login') }}">Entrar</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

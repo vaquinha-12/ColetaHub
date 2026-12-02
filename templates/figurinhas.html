@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Minhas figurinhas | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+
+<section class="page-header">
+    <h1>Minhas figurinhas</h1>
+    <p>Organize as figurinhas que você tem e as que precisa.</p>
+</section>
+
+<section class="card">
+    <h2>Registrar figurinha</h2>
+
+    <form method="POST" action="{{ url_for('figurinhas') }}">
+
+        <label for="figurinha_id">Escolha a figurinha</label>
+        <select name="figurinha_id" id="figurinha_id" required>
+            <option value="">Selecione uma figurinha</option>
+
+            {% for figurinha in figurinhas %}
+                <option value="{{ figurinha.id }}">
+                    {{ figurinha.album }} - {{ figurinha.codigo }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="tipo">O que deseja registrar?</label>
+        <select name="tipo" id="tipo" required>
+            <option value="">Selecione</option>
+            <option value="TENHO">Tenho</option>
+            <option value="PRECISO">Preciso</option>
+        </select>
+
+        <label for="quantidade">Quantidade</label>
+        <input
+            type="number"
+            name="quantidade"
+            id="quantidade"
+            min="1"
+            value="1"
+            required
+        >
+
+        <button type="submit">Salvar figurinha</button>
+
+    </form>
+</section>
+
+<section class="card">
+    <h2>Minhas figurinhas registradas</h2>
+
+    {% if registros %}
+        <div class="stickers-list">
+
+            {% for registro in registros %}
+                <div class="sticker-item">
+                    <strong>Figurinha #{{ registro.figurinha_id }}</strong>
+
+                    <span>
+                        {% if registro.tipo == "TENHO" %}
+                            Tenho
+                        {% else %}
+                            Preciso
+                        {% endif %}
+                    </span>
+
+                    <span>Quantidade: {{ registro.quantidade }}</span>
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <p>Você ainda não registrou nenhuma figurinha.</p>
+    {% endif %}
+
+</section>
+
+{% endblock %}

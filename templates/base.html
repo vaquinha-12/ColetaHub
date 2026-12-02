@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Coleta Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="{{ url_for('inicio') }}">
+            <span class="marca-icone">C</span>
+            <span>Coleta <strong>Hub</strong></span>
+        </a>
+
+        {% if session.get('usuario_id') %}
+        <nav>
+            <a href="{{ url_for('minhas_solicitacoes') }}">
+                Minhas solicitações
+            </a>
+            <a href="{{ url_for('figurinhas') }}">Minhas figurinhas</a>
+            <a href="{{ url_for('trocas_sugeridas') }}">Trocas sugeridas</a>
+            <a href="{{ url_for('dashboard') }}">Início</a>
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="conteudo">
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        Coleta Hub — Conectando colecionadores.
+    </footer>
+</body>
+</html>

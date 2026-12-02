@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Chat | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+
+<section class="page-header">
+    <h1>Minhas conversas</h1>
+    <p>Converse com outros colecionadores sobre suas trocas.</p>
+</section>
+
+<section class="card">
+
+    {% if conversas %}
+
+        {% for conversa in conversas %}
+
+            <div class="sticker-item">
+
+                <div>
+                    <strong>{{ conversa.participante }}</strong>
+
+                    <p>
+                        {{ conversa.album }} -
+                        Figurinha {{ conversa.codigo }}
+                    </p>
+                </div>
+
+                <a
+                    href="{{ url_for('conversa', troca_id=conversa.troca_id) }}"
+                    class="botao"
+                >
+                    Abrir conversa
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>
+            Você ainda não possui conversas disponíveis.
+        </p>
+
+        <p>
+            Quando uma solicitação de troca for aceita,
+            a conversa aparecerá aqui.
+        </p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+
+{% extends "base.html" %}
+
+{% block titulo %}Sugestões de trocas | Coleta Hub{% endblock %}
+
+{% block conteudo %}
+
+<section class="page-header">
+    <h1>Trocas sugeridas</h1>
+    <p>Encontramos colecionadores que possuem figurinhas que você precisa.</p>
+</section>
+
+<section class="card">
+
+    {% if sugestoes %}
+
+        <div class="stickers-list">
+
+            {% for sugestao in sugestoes %}
+
+                <div class="sticker-item">
+
+                    <div>
+                        <strong>Figurinha {{ sugestao.codigo }}</strong>
+                        <p>{{ sugestao.album }}</p>
+                        <small>{{ sugestao.descricao or '' }}</small>
+                    </div>
+
+                    <div>
+                        <strong>{{ sugestao.nome }}</strong>
+                        <p>Possui: {{ sugestao.quantidade_disponivel }}</p>
+                        <small>
+                            Você precisa: {{ sugestao.quantidade_precisa }}
+                        </small>
+                    </div>
+                
+
+                    <form
+                    method="POST"
+                    action="{{ url_for(
+                        'solicitar_troca',
+                        figurinha_id=sugestao.figurinha_id,
+                        usuario_destino=sugestao.usuario_id
+                    ) }}"
+                >
+                    <button type="submit">Solicitar troca</button>
+                </form>
+
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="mensagem-vazia">
+            <h2>Nenhuma sugestão encontrada</h2>
+            <p>
+                Ainda não encontramos outros colecionadores
+                com as figurinhas que você precisa.
+            </p>
+            <p>
+                Quando outros usuários cadastrarem suas figurinhas,
+                as sugestões aparecerão aqui.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
