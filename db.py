@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+
 def conectar():
     try:
         database_url = os.getenv("DATABASE_URL")
