@@ -128,7 +128,7 @@ def login():
         cursor = None
 
         try:
-            cursor = conexao.cursor(dictionary=True)
+            cursor = conexao.cursor()
 
             cursor.execute(
                 """
@@ -200,7 +200,7 @@ def figurinhas():
     cursor = None
 
     try:
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
         if request.method == "POST":
             figurinha_id = request.form.get("figurinha_id", type=int)
@@ -229,13 +229,13 @@ def figurinhas():
                 INSERT INTO usuario_figurinhas
                     (usuario_id, figurinha_id, tipo, quantidade)
                 VALUES (%s, %s, %s, %s)
-                ON DUPLICATE KEY UPDATE quantidade = %s
+                ON CONFLICT (usuario_id, figurinha_id, tipo)
+                DO UPDATE SET quantidade = EXCLUDED.quantidade
                 """,
                 (
                     session["usuario_id"],
                     figurinha_id,
                     tipo,
-                    quantidade,
                     quantidade
                 )
             )
@@ -250,6 +250,7 @@ def figurinhas():
             INNER JOIN albuns a ON a.id = f.album_id
             ORDER BY a.nome, f.codigo
         """)
+
         lista_figurinhas = cursor.fetchall()
 
         cursor.execute("""
@@ -293,39 +294,39 @@ def trocas_sugeridas():
     cursor = None
 
     try:
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
         cursor.execute("""
-        SELECT
-        u.id AS usuario_id,
-        SUBSTRING_INDEX(u.nome, ' ', 1) AS nome,
-        f.id AS figurinha_id,
-        f.codigo,
-        f.descricao,
-        a.nome AS album,
-        minha.quantidade AS quantidade_precisa,
-        deles.quantidade AS quantidade_disponivel
+            SELECT
+                u.id AS usuario_id,
+                SPLIT_PART(u.nome, ' ', 1) AS nome,
+                f.id AS figurinha_id,
+                f.codigo,
+                f.descricao,
+                a.nome AS album,
+                minha.quantidade AS quantidade_precisa,
+                deles.quantidade AS quantidade_disponivel
 
-    FROM usuario_figurinhas AS minha
+            FROM usuario_figurinhas AS minha
 
-    INNER JOIN figurinhas AS f
-        ON f.id = minha.figurinha_id
+            INNER JOIN figurinhas AS f
+                ON f.id = minha.figurinha_id
 
-    INNER JOIN albuns AS a
-        ON a.id = f.album_id
+            INNER JOIN albuns AS a
+                ON a.id = f.album_id
 
-    INNER JOIN usuario_figurinhas AS deles
-        ON deles.figurinha_id = minha.figurinha_id
-        AND deles.tipo = 'TENHO'
-        AND deles.usuario_id <> minha.usuario_id
+            INNER JOIN usuario_figurinhas AS deles
+                ON deles.figurinha_id = minha.figurinha_id
+                AND deles.tipo = 'TENHO'
+                AND deles.usuario_id <> minha.usuario_id
 
-    INNER JOIN usuarios AS u
-        ON u.id = deles.usuario_id
+            INNER JOIN usuarios AS u
+                ON u.id = deles.usuario_id
 
-    WHERE minha.usuario_id = %s
-      AND minha.tipo = 'PRECISO'
+            WHERE minha.usuario_id = %s
+              AND minha.tipo = 'PRECISO'
 
-    ORDER BY a.nome, f.codigo, u.nome
+            ORDER BY a.nome, f.codigo, u.nome
         """, (session["usuario_id"],))
 
         sugestoes = cursor.fetchall()
@@ -346,7 +347,10 @@ def trocas_sugeridas():
         conexao.close()
 
 
-@app.route("/solicitar-troca/<int:figurinha_id>/<int:usuario_destino>", methods=["POST"])
+@app.route(
+    "/solicitar-troca/<int:figurinha_id>/<int:usuario_destino>",
+    methods=["POST"]
+)
 def solicitar_troca(figurinha_id, usuario_destino):
 
     if "usuario_id" not in session:
@@ -370,9 +374,8 @@ def solicitar_troca(figurinha_id, usuario_destino):
     try:
         cursor = conexao.cursor()
 
-        # Verifica se o usuário destino realmente possui a figurinha
         cursor.execute("""
-            SELECT id
+            SELECT figurinha_id
             FROM usuario_figurinhas
             WHERE usuario_id = %s
               AND figurinha_id = %s
@@ -384,9 +387,8 @@ def solicitar_troca(figurinha_id, usuario_destino):
             flash("Essa figurinha não está mais disponível.", "erro")
             return redirect(url_for("trocas_sugeridas"))
 
-        # Verifica se o solicitante realmente precisa da figurinha
         cursor.execute("""
-            SELECT id
+            SELECT figurinha_id
             FROM usuario_figurinhas
             WHERE usuario_id = %s
               AND figurinha_id = %s
@@ -397,7 +399,6 @@ def solicitar_troca(figurinha_id, usuario_destino):
             flash("Você não precisa dessa figurinha.", "erro")
             return redirect(url_for("trocas_sugeridas"))
 
-        # Evita solicitações duplicadas ainda pendentes
         cursor.execute("""
             SELECT id
             FROM trocas
@@ -454,9 +455,8 @@ def minhas_solicitacoes():
     cursor = None
 
     try:
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
-        # Solicitações recebidas
         cursor.execute("""
             SELECT
                 t.id,
@@ -478,7 +478,6 @@ def minhas_solicitacoes():
 
         recebidas = cursor.fetchall()
 
-        # Solicitações enviadas
         cursor.execute("""
             SELECT
                 t.id,
@@ -599,7 +598,7 @@ def chat():
     cursor = None
 
     try:
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
         cursor.execute("""
             SELECT
@@ -677,9 +676,8 @@ def conversa(troca_id):
     cursor = None
 
     try:
-        cursor = conexao.cursor(dictionary=True)
+        cursor = conexao.cursor()
 
-        # Verifica se o usuário participa de uma troca aceita
         cursor.execute("""
             SELECT
                 t.id,
@@ -727,7 +725,6 @@ def conversa(troca_id):
             )
             return redirect(url_for("chat"))
 
-        # Envio de mensagem
         if request.method == "POST":
 
             conteudo = request.form.get("conteudo", "").strip()
@@ -758,7 +755,6 @@ def conversa(troca_id):
                     url_for("conversa", troca_id=troca_id)
                 )
 
-        # Busca as mensagens da conversa
         cursor.execute("""
             SELECT
                 m.id,
