@@ -641,3 +641,396 @@ form input:focus {
         width: 100%;
     }
 }
+
+
+/* =========================================
+   RESPONSIVIDADE - COLETA HUB
+   ========================================= */
+
+/* Evita elementos ultrapassarem a largura da tela */
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+.conteudo,
+.card,
+.cartao-formulario,
+.cartao-resumo,
+.chat-card {
+    min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+/* Tablets e telas médias */
+@media (max-width: 900px) {
+
+    .topo {
+        padding: 15px 4%;
+        height: auto;
+        min-height: 76px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .topo nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .conteudo {
+        padding: 35px 20px;
+    }
+
+    .area-autenticacao {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        gap: 25px;
+    }
+
+    .painel-apresentacao {
+        min-height: auto;
+    }
+
+    .cartoes-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+
+    /* Cabeçalho */
+    .topo {
+        width: 100%;
+        padding: 16px;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .marca {
+        font-size: 19px;
+    }
+
+    .topo nav {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .topo nav a {
+        font-size: 13px;
+        padding: 5px 0;
+    }
+
+    /* Conteúdo geral */
+    .conteudo {
+        width: 100%;
+        padding: 25px 14px;
+    }
+
+    .page-header {
+        margin-bottom: 20px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .page-header p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    /* Login e cadastro */
+    .area-autenticacao {
+        width: 100%;
+        margin: 0 auto;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .painel-apresentacao {
+        padding: 28px 22px;
+        border-radius: 13px;
+    }
+
+    .painel-apresentacao h1 {
+        font-size: 27px;
+    }
+
+    .painel-apresentacao > p {
+        font-size: 14px;
+    }
+
+    .destaque {
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .cartao-formulario {
+        width: 100%;
+        padding: 25px 18px;
+        border-radius: 13px;
+    }
+
+    .cabecalho-formulario h2 {
+        font-size: 23px;
+    }
+
+    .cabecalho-formulario p {
+        line-height: 1.5;
+    }
+
+    form label {
+        font-size: 13px;
+    }
+
+    form input,
+    form select {
+        width: 100%;
+        min-height: 45px;
+        font-size: 16px;
+    }
+
+    .botao-principal {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    /* Dashboard */
+    .boas-vindas {
+        margin-bottom: 25px;
+    }
+
+    .boas-vindas h1 {
+        font-size: 26px;
+        line-height: 1.3;
+    }
+
+    .boas-vindas p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .cartoes-resumo {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cartao-resumo {
+        padding: 20px;
+    }
+
+    .aviso-dashboard {
+        padding: 18px;
+    }
+
+    /* Cards e formulários */
+    .card {
+        width: 100%;
+        padding: 18px 15px;
+        margin-bottom: 18px;
+    }
+
+    .card h2 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .card form {
+        width: 100%;
+        gap: 10px;
+    }
+
+    .card input,
+    .card select,
+    .card button {
+        width: 100%;
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    /* Figurinhas */
+    .sticker-item {
+        width: 100%;
+        padding: 13px 5px;
+        gap: 8px;
+    }
+
+    .sticker-item p {
+        overflow-wrap: anywhere;
+    }
+
+    /* Trocas */
+    .acoes-troca {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acoes-troca form {
+        width: 100%;
+    }
+
+    .acoes-troca form button,
+    .acoes-troca > button,
+    .acoes-troca a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .status-troca {
+        font-size: 12px;
+    }
+
+    /* Chat */
+    .chat-card {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .chat-topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .chat-mensagens {
+        width: 100%;
+        min-height: 220px;
+        max-height: 55vh;
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .mensagem-conteudo {
+        max-width: 90%;
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+
+    .chat-formulario {
+        width: 100%;
+    }
+
+    .chat-formulario textarea {
+        width: 100%;
+        min-height: 85px;
+        font-size: 16px;
+    }
+
+    .chat-formulario button {
+        width: 100%;
+        min-height: 45px;
+    }
+
+    /* Rodapé */
+    .rodape {
+        padding: 18px 12px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+}
+
+/* Celulares muito pequenos */
+@media (max-width: 380px) {
+
+    .topo {
+        padding: 13px 10px;
+    }
+
+    .marca {
+        font-size: 17px;
+        gap: 8px;
+    }
+
+    .marca-icone {
+        width: 32px;
+        height: 32px;
+    }
+
+    .topo nav {
+        gap: 10px 13px;
+    }
+
+    .topo nav a {
+        font-size: 12px;
+    }
+
+    .conteudo {
+        padding: 20px 10px;
+    }
+
+    .painel-apresentacao {
+        padding: 23px 17px;
+    }
+
+    .painel-apresentacao h1 {
+        font-size: 24px;
+    }
+
+    .cartao-formulario {
+        padding: 20px 14px;
+    }
+
+    .card {
+        padding: 15px 12px;
+    }
+
+    .boas-vindas h1 {
+        font-size: 23px;
+    }
+
+}
+
+/* Tablets em posição horizontal e telas maiores */
+@media (min-width: 601px) and (max-width: 900px) {
+
+    .cartoes-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conteudo {
+        padding: 35px 25px;
+    }
+
+}
+
+/* Garante que textos longos não estourem os cards */
+.card,
+.cartao-resumo,
+.cartao-formulario,
+.chat-card,
+.mensagem-conteudo {
+    overflow-wrap: break-word;
+}
+
+/* Melhora a área de toque dos botões */
+button,
+.botao-principal,
+.botao-secundario {
+    touch-action: manipulation;
+}
