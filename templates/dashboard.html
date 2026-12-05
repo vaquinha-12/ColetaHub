@@ -4,40 +4,99 @@
 {% block titulo %}Início | Coleta Hub{% endblock %}
 
 {% block conteudo %}
+
 <section class="boas-vindas">
     <span class="etiqueta">PAINEL DO COLECIONADOR</span>
+
     <h1>Olá, {{ nome }}!</h1>
-    <p>Bem-vindo ao Coleta Hub. Sua jornada de coleção começa aqui.</p>
+
+    <p>
+        Bem-vindo ao Coleta Hub!
+        Acompanhe sua coleção e encontre novas oportunidades de troca.
+    </p>
 </section>
 
 <section class="cartoes-resumo">
+
     <article class="cartao-resumo">
         <span class="icone-resumo">▣</span>
-        <h3>Minhas figurinhas</h3>
-        <p>Organize os itens da sua coleção.</p>
-        <span class="estado">Em desenvolvimento</span>
+
+        <h3>Figurinhas que tenho</h3>
+
+        <p>
+            {{ resumo.figurinhas_tenho }}
+        </p>
+
+        <a href="{{ url_for('figurinhas') }}">
+            Gerenciar figurinhas
+        </a>
     </article>
 
     <article class="cartao-resumo">
-        <span class="icone-resumo">⇄</span>
-        <h3>Trocas sugeridas</h3>
-        <p>Encontre colecionadores compatíveis.</p>
-        <span class="estado">Em desenvolvimento</span>
+        <span class="icone-resumo">☆</span>
+
+        <h3>Figurinhas que preciso</h3>
+
+        <p>
+            {{ resumo.figurinhas_preciso }}
+        </p>
+
+        <a href="{{ url_for('figurinhas') }}">
+            Ver minha lista
+        </a>
     </article>
 
     <article class="cartao-resumo">
         <span class="icone-resumo">▤</span>
-        <h3>Meu álbum</h3>
-        <p>Acompanhe suas figurinhas e seu progresso.</p>
-        <span class="estado">Em desenvolvimento</span>
+
+        <h3>Solicitações recebidas</h3>
+
+        <p>
+            {{ resumo.solicitacoes_pendentes }}
+        </p>
+
+        <a href="{{ url_for('minhas_solicitacoes') }}">
+            Ver solicitações
+        </a>
     </article>
+
+    <article class="cartao-resumo">
+        <span class="icone-resumo">⇄</span>
+
+        <h3>Trocas aceitas</h3>
+
+        <p>
+            {{ resumo.trocas_aceitas }}
+        </p>
+
+        <a href="{{ url_for('chat') }}">
+            Acessar conversas
+        </a>
+    </article>
+
 </section>
 
-<div class="aviso-dashboard">
-    <h2>Conta criada com sucesso!</h2>
+<section class="aviso-dashboard">
+
+    <h2>Continue sua coleção!</h2>
+
     <p>
-        O cadastro e o login já estão conectados ao banco de dados.
-        Nas próximas etapas, vamos implementar o gerenciamento das figurinhas.
+        Cadastre suas figurinhas, confira as sugestões de troca
+        e conecte-se com outros colecionadores.
     </p>
-</div>
+
+    <div class="acoes-dashboard">
+
+        <a href="{{ url_for('figurinhas') }}" class="botao">
+            Minhas figurinhas
+        </a>
+
+        <a href="{{ url_for('trocas_sugeridas') }}" class="botao">
+            Encontrar trocas
+        </a>
+
+    </div>
+
+</section>
+
 {% endblock %}
