@@ -706,6 +706,8 @@ def chat():
         flash("Faça login para acessar o chat.", "erro")
         return redirect(url_for("login"))
 
+    usuario_id = session["usuario_id"]
+
     conexao = conectar()
 
     if conexao is None:
@@ -751,9 +753,9 @@ def chat():
 
             ORDER BY t.criado_em DESC
         """, (
-            session["usuario_id"],
-            session["usuario_id"],
-            session["usuario_id"]
+            usuario_id,
+            usuario_id,
+            usuario_id
         ))
 
         conversas = cursor.fetchall()
