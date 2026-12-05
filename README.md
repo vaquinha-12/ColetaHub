@@ -164,6 +164,3 @@ Nós usamos [SemVer](http://semver.org/) para controle de versão. Para as vers�
 
 Este projeto está sob a licença de DAVI BERGER - veja o arquivo [LICENSE.md](https://github.com/usuario/projeto/licenca) para detalhes.
 
-
----
-⌨️ com ❤️ por [Armstrong Lohãns](https://gist.github.com/lohhans) 😊
