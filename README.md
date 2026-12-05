@@ -145,18 +145,11 @@ As informações de conexão e as chaves secretas devem ser configuradas diretam
 
 ## 🛠️ Construído com
 
-As principais tecnologias e ferramentas utilizadas no desenvolvimento do Coleta Hub foram:
+Mencione as ferramentas que você usou para criar seu projeto
 
-- [Python](https://www.python.org/) - Linguagem de programação utilizada no back-end.
-- [Flask](https://flask.palletsprojects.com/) - Framework utilizado para desenvolver a aplicação web.
-- [PostgreSQL](https://www.postgresql.org/) - Sistema de gerenciamento do banco de dados.
-- [Psycopg](https://www.psycopg.org/) - Biblioteca utilizada para conectar a aplicação ao PostgreSQL.
-- [HTML5](https://developer.mozilla.org/pt-BR/docs/Web/HTML) - Estrutura das páginas.
-- [CSS3](https://developer.mozilla.org/pt-BR/docs/Web/CSS) - Estilização e responsividade da interface.
-- [JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript) - Recursos de interação nas páginas.
-- [Git](https://git-scm.com/) - Controle de versão.
-- [GitHub](https://github.com/) - Hospedagem e gerenciamento do código-fonte.
-- [Vercel](https://vercel.com/) - Hospedagem da aplicação.
+* [Dropwizard](http://www.dropwizard.io/1.0.2/docs/) - O framework web usado
+* [Maven](https://maven.apache.org/) - Gerente de Dependência
+* [ROME](https://rometools.github.io/rome/) - Usada para gerar RSS
 
 ## 🖇️ Colaborando
 
@@ -164,24 +157,28 @@ Contribuições e sugestões de melhorias são bem-vindas. Para colaborar com o 
 
 ## 📌 Versão
 
-O projeto encontra-se em desenvolvimento. As atualizações são realizadas por meio do repositório GitHub.
+Nós usamos [SemVer](http://semver.org/) para controle de versão. Para as versões disponíveis, observe as [tags neste repositório](https://github.com/suas/tags/do/projeto). 
 
-Repositório: [Coleta Hub](https://github.com/vaquinha-12/ColetaHub)
+## ✒️ Autores
 
-## ✒️ Autor
+Mencione todos aqueles que ajudaram a levantar o projeto desde o seu início
 
-- **Davi Berger** - Desenvolvimento do projeto, implementação das funcionalidades, integração com o banco de dados e documentação.
+* **Um desenvolvedor** - *Trabalho Inicial* - [umdesenvolvedor](https://github.com/linkParaPerfil)
+* **Fulano De Tal** - *Documentação* - [fulanodetal](https://github.com/linkParaPerfil)
+
+Você também pode ver a lista de todos os [colaboradores](https://github.com/usuario/projeto/colaboradores) que participaram deste projeto.
 
 ## 📄 Licença
 
-A licença do projeto ainda foi definida .
+Este projeto está sob a licença (sua licença) - veja o arquivo [LICENSE.md](https://github.com/usuario/projeto/licenca) para detalhes.
 
 ## 🎁 Expressões de gratidão
 
-- Agradecimento à professora Marisa pelo acompanhamento durante o desenvolvimento do projeto.
-- Agradecimento às aulas de empreendedorismo, que contribuíram para a escolha da ideia e o desenvolvimento da solução.
-- Agradecimento a todos que contribuíram com sugestões e apoio durante a construção do Coleta Hub.
+* Conte a outras pessoas sobre este projeto 📢;
+* Convide alguém da equipe para uma cerveja 🍺;
+* Um agradecimento publicamente 🫂;
+* etc.
+
 
 ---
-
-Desenvolvido com dedicação para facilitar a troca de figurinhas entre colecionadores. 💙
+⌨️ com ❤️ por [Armstrong Lohãns](https://gist.github.com/lohhans) 😊
