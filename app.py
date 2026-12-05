@@ -768,14 +768,21 @@ def confirmar_troca(troca_id):
 
     return redirect(url_for("minhas_solicitacoes"))
 
+
 @app.route("/chat")
 def chat():
+
     if "usuario_id" not in session:
         flash("Faça login para acessar o chat.", "erro")
         return redirect(url_for("login"))
 
-    usuario_id = session["usuario_id"]
     conexao = conectar()
+
+    if conexao is None:
+        flash("Não foi possível acessar o banco de dados.", "erro")
+        return redirect(url_for("dashboard"))
+
+    cursor = None
 
     try:
         cursor = conexao.cursor()
@@ -783,24 +790,41 @@ def chat():
         cursor.execute("""
             SELECT
                 t.id AS troca_id,
-                u.nome AS nome_usuario,
+                t.criado_em,
+                CASE
+                    WHEN t.usuario_solicitante = %s
+                    THEN destino.nome
+                    ELSE solicitante.nome
+                END AS participante,
                 f.codigo,
                 a.nome AS album
+
             FROM trocas t
-            JOIN usuarios u
-                ON u.id = CASE
-                    WHEN t.usuario_solicitante = %s
-                    THEN t.usuario_destino
-                    ELSE t.usuario_solicitante
-                END
-            JOIN figurinhas f ON f.id = t.figurinha_id
-            JOIN albuns a ON a.id = f.album_id
-            WHERE
-                (t.usuario_solicitante = %s
-                OR t.usuario_destino = %s)
-                AND t.status = 'ACEITA'
+
+            INNER JOIN usuarios solicitante
+                ON solicitante.id = t.usuario_solicitante
+
+            INNER JOIN usuarios destino
+                ON destino.id = t.usuario_destino
+
+            INNER JOIN figurinhas f
+                ON f.id = t.figurinha_id
+
+            INNER JOIN albuns a
+                ON a.id = f.album_id
+
+            WHERE (
+                t.usuario_solicitante = %s
+                OR t.usuario_destino = %s
+            )
+            AND t.status = 'ACEITA'
+
             ORDER BY t.criado_em DESC
-        """, (usuario_id, usuario_id, usuario_id))
+        """, (
+            session["usuario_id"],
+            session["usuario_id"],
+            session["usuario_id"]
+        ))
 
         conversas = cursor.fetchall()
 
@@ -811,21 +835,32 @@ def chat():
 
     except Exception as erro:
         print("Erro ao carregar conversas:", erro)
-        flash("Não foi possível carregar as conversas.", "erro")
+        flash("Não foi possível carregar o chat.", "erro")
         return redirect(url_for("dashboard"))
 
     finally:
-        cursor.close()
+        if cursor:
+            cursor.close()
+
         conexao.close()
+
 
 @app.route("/conversa/<int:troca_id>", methods=["GET", "POST"])
 def conversa(troca_id):
+
     if "usuario_id" not in session:
-        flash("Faça login para acessar a conversa.", "erro")
+        flash("Faça login para acessar o chat.", "erro")
         return redirect(url_for("login"))
 
     usuario_id = session["usuario_id"]
+
     conexao = conectar()
+
+    if conexao is None:
+        flash("Não foi possível acessar o banco de dados.", "erro")
+        return redirect(url_for("chat"))
+
+    cursor = None
 
     try:
         cursor = conexao.cursor()
@@ -833,52 +868,95 @@ def conversa(troca_id):
         cursor.execute("""
             SELECT
                 t.id,
-                t.usuario_solicitante,
-                t.usuario_destino,
-                u.nome AS nome_usuario
-            FROM trocas t
-            JOIN usuarios u
-                ON u.id = CASE
+                CASE
                     WHEN t.usuario_solicitante = %s
-                    THEN t.usuario_destino
-                    ELSE t.usuario_solicitante
-                END
+                    THEN destino.nome
+                    ELSE solicitante.nome
+                END AS participante,
+                f.codigo,
+                a.nome AS album
+
+            FROM trocas t
+
+            INNER JOIN usuarios solicitante
+                ON solicitante.id = t.usuario_solicitante
+
+            INNER JOIN usuarios destino
+                ON destino.id = t.usuario_destino
+
+            INNER JOIN figurinhas f
+                ON f.id = t.figurinha_id
+
+            INNER JOIN albuns a
+                ON a.id = f.album_id
+
             WHERE t.id = %s
-              AND (t.usuario_solicitante = %s
-                   OR t.usuario_destino = %s)
               AND t.status = 'ACEITA'
-        """, (usuario_id, troca_id, usuario_id, usuario_id))
+              AND (
+                  t.usuario_solicitante = %s
+                  OR t.usuario_destino = %s
+              )
+        """, (
+            usuario_id,
+            troca_id,
+            usuario_id,
+            usuario_id
+        ))
 
-        troca = cursor.fetchone()
+        dados_conversa = cursor.fetchone()
 
-        if not troca:
-            flash("Conversa não encontrada ou troca não aceita.", "erro")
+        if not dados_conversa:
+            flash(
+                "Conversa não encontrada ou você não tem permissão.",
+                "erro"
+            )
             return redirect(url_for("chat"))
 
         if request.method == "POST":
+
             conteudo = request.form.get("conteudo", "").strip()
 
-            if conteudo:
+            if not conteudo:
+                flash("Digite uma mensagem antes de enviar.", "erro")
+
+            elif len(conteudo) > 2000:
+                flash("A mensagem deve ter no máximo 2000 caracteres.", "erro")
+
+            else:
                 cursor.execute("""
-                    INSERT INTO mensagens
-                        (troca_id, remetente_id, conteudo)
+                    INSERT INTO mensagens (
+                        troca_id,
+                        remetente_id,
+                        conteudo
+                    )
                     VALUES (%s, %s, %s)
-                """, (troca_id, usuario_id, conteudo))
+                """, (
+                    troca_id,
+                    usuario_id,
+                    conteudo
+                ))
 
                 conexao.commit()
 
-            return redirect(url_for("conversa", troca_id=troca_id))
+                return redirect(
+                    url_for("conversa", troca_id=troca_id)
+                )
 
         cursor.execute("""
             SELECT
                 m.id,
+                m.remetente_id,
                 m.conteudo,
                 m.criado_em,
-                m.remetente_id,
-                u.nome AS nome_remetente
+                u.nome AS remetente
+
             FROM mensagens m
-            JOIN usuarios u ON u.id = m.remetente_id
+
+            INNER JOIN usuarios u
+                ON u.id = m.remetente_id
+
             WHERE m.troca_id = %s
+
             ORDER BY m.criado_em ASC, m.id ASC
         """, (troca_id,))
 
@@ -886,19 +964,23 @@ def conversa(troca_id):
 
         return render_template(
             "conversa.html",
-            troca=troca,
-            mensagens=mensagens
+            conversa=dados_conversa,
+            mensagens=mensagens,
+            usuario_id=usuario_id
         )
 
     except Exception as erro:
         conexao.rollback()
-        print("Erro ao abrir conversa:", erro)
-        flash("Não foi possível abrir a conversa.", "erro")
+        print("Erro na conversa:", erro)
+        flash("Não foi possível carregar a conversa.", "erro")
         return redirect(url_for("chat"))
 
     finally:
-        cursor.close()
+        if cursor:
+            cursor.close()
+
         conexao.close()
+
 
 if __name__ == "__main__":
     app.run(
