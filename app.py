@@ -582,6 +582,123 @@ def responder_troca(troca_id, acao):
     return redirect(url_for("minhas_solicitacoes"))
 
 
+@app.route("/confirmar-troca/<int:troca_id>", methods=["POST"])
+def confirmar_troca(troca_id):
+
+    if "usuario_id" not in session:
+        flash("Faça login para continuar.", "erro")
+        return redirect(url_for("login"))
+
+    usuario_id = session["usuario_id"]
+
+    conexao = conectar()
+
+    if conexao is None:
+        flash("Não foi possível acessar o banco de dados.", "erro")
+        return redirect(url_for("minhas_solicitacoes"))
+
+    cursor = None
+
+    try:
+        cursor = conexao.cursor()
+
+        # Busca a troca e bloqueia o registro durante a confirmação.
+        cursor.execute("""
+            SELECT
+                id,
+                usuario_solicitante,
+                usuario_destino,
+                status,
+                confirmacao_solicitante,
+                confirmacao_destino
+            FROM trocas
+            WHERE id = %s
+            FOR UPDATE
+        """, (troca_id,))
+
+        troca = cursor.fetchone()
+
+        if not troca:
+            flash("Troca não encontrada.", "erro")
+            return redirect(url_for("minhas_solicitacoes"))
+
+        # Verifica se o usuário participa dessa troca.
+        if usuario_id not in (
+            troca["usuario_solicitante"],
+            troca["usuario_destino"]
+        ):
+            flash("Você não tem permissão para confirmar esta troca.", "erro")
+            return redirect(url_for("minhas_solicitacoes"))
+
+        if troca["status"] != "ACEITA":
+            flash("Esta troca não está disponível para confirmação.", "erro")
+            return redirect(url_for("minhas_solicitacoes"))
+
+        # Registra a confirmação do participante.
+        if usuario_id == troca["usuario_solicitante"]:
+
+            if troca["confirmacao_solicitante"]:
+                flash("Você já confirmou esta troca.", "erro")
+                return redirect(url_for("minhas_solicitacoes"))
+
+            cursor.execute("""
+                UPDATE trocas
+                SET confirmacao_solicitante = TRUE
+                WHERE id = %s
+            """, (troca_id,))
+
+            confirmacao_solicitante = True
+            confirmacao_destino = bool(troca["confirmacao_destino"])
+
+        else:
+
+            if troca["confirmacao_destino"]:
+                flash("Você já confirmou esta troca.", "erro")
+                return redirect(url_for("minhas_solicitacoes"))
+
+            cursor.execute("""
+                UPDATE trocas
+                SET confirmacao_destino = TRUE
+                WHERE id = %s
+            """, (troca_id,))
+
+            confirmacao_solicitante = bool(troca["confirmacao_solicitante"])
+            confirmacao_destino = True
+
+        # A troca só é concluída quando os dois confirmam.
+        if confirmacao_solicitante and confirmacao_destino:
+
+            cursor.execute("""
+                UPDATE trocas
+                SET status = 'CONCLUIDA'
+                WHERE id = %s
+            """, (troca_id,))
+
+            flash("Troca concluída com sucesso!", "sucesso")
+
+        else:
+            flash(
+                "Sua confirmação foi registrada. "
+                "Aguardando a confirmação do outro participante.",
+                "sucesso"
+            )
+
+        conexao.commit()
+
+    except Exception as erro:
+        conexao.rollback()
+        print("Erro ao confirmar troca:", erro)
+        flash("Não foi possível confirmar a troca.", "erro")
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        conexao.close()
+
+    return redirect(url_for("minhas_solicitacoes"))
+
+
 @app.route("/chat")
 def chat():
 
