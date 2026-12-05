@@ -157,7 +157,7 @@ Contribuições e sugestões de melhorias são bem-vindas. Para colaborar com o 
 
 ## 📌 Versão
 
-Nós usamos [SemVer](http://semver.org/) para controle de versão. Para as versões disponíveis, observe as [tags neste repositório](https://github.com/suas/tags/do/projeto). 
+Nós usamos SemVer para controle de versão. Para as versões disponíveis, observe as tags neste repositório. 
 
 
 ## 📄 Licença
